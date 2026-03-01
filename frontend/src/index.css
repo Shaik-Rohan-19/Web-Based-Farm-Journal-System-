@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #f0fdf4;
+    color: #166534;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-farm-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-farm-700 transition-all duration-200 shadow-sm hover:shadow-md active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-farm-700 px-4 py-2 rounded-lg font-medium border border-farm-200 hover:bg-farm-50 transition-all duration-200 shadow-sm;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-600 transition-all duration-200 shadow-sm;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-farm-100 p-6;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 rounded-lg border border-farm-200 bg-white text-farm-900 placeholder-farm-300 focus:outline-none focus:ring-2 focus:ring-farm-400 focus:border-transparent transition-all;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-farm-700 mb-1.5;
+  }
+
+  .badge-sown {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700;
+  }
+
+  .badge-growing {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-farm-100 text-farm-700;
+  }
+
+  .badge-harvested {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-earth-100 text-earth-700;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0fdf4;
+}
+::-webkit-scrollbar-thumb {
+  background: #86efac;
+  border-radius: 3px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
